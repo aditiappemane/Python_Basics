@@ -1,0 +1,193 @@
+Variables & Data Types
+
+1.Variables simply store values.
+
+x = 10            # integer
+name = "Aditi"    # string
+pi = 3.14         # float
+is_student = True # boolean
+
+
+
+2.Conditional Statements (if-elif-else)
+Used when you want your program to make decisions.
+
+age = 18
+if age >= 18:
+    print("You are an adult.")
+elif age == 17:
+    print("Almost adult.")
+else:
+    print("Child")
+
+
+3. Loops
+
+--For Loop
+
+Used when you know how many times to repeat.
+
+for i in range(5):  
+    print(i)
+
+Output:
+0 1 2 3 4
+
+
+Iterating a list:
+
+fruits = ["apple", "mango", "banana"]
+for f in fruits:
+    print(f)
+
+--While Loop
+Used when you don’t know number of repetitions.
+A while loop will continue until the statement is false.
+
+count = 1
+while count <= 5:
+    print(count)
+    count += 1
+
+
+4. Functions
+
+Functions are reusable blocks of code.
+A function is a block of code which only runs when it is called.
+A function can return data as a result.
+A function helps avoiding code repetition.
+In Python, a function is defined using the def keyword, followed by a function name and parentheses:
+
+Defining a function:
+def greet(name):
+    return "Hello " + name
+Calling the function:
+print(greet("Aditi"))
+
+
+Function Names
+Function names follow the same rules as variable names in Python:
+A function name must start with a letter or underscore
+A function name can only contain letters, numbers, and underscores
+Function names are case-sensitive (myFunction and myfunction are different)
+
+
+5. Lists, Tuples, Sets, Dictionaries
+
+--List – ordered, changeable
+Lists are used to store multiple items in a single variable.
+Lists are one of 4 built-in data types in Python used to store collections of data, the other 3 are Tuple, Set, and Dictionary, all with different qualities and usage.
+Lists are created using square brackets:
+fruits = ["apple", "banana", "mango"]
+fruits.append("orange")
+print(fruits)
+
+--Tuple – ordered, NOT changeable
+Tuples are used to store multiple items in a single variable.
+Tuple is one of 4 built-in data types in Python used to store collections of data, the other 3 are List, Set, and Dictionary, all with different qualities and usage.
+A tuple is a collection which is ordered and unchangeable.
+Tuples are written with round brackets.
+point = (10, 20)
+
+--Set – unordered, unique values
+Sets are used to store multiple items in a single variable.
+Set is one of 4 built-in data types in Python used to store collections of data, the other 3 are List, Tuple, and Dictionary, all with different qualities and usage.
+A set is a collection which is unordered, unchangeable*, and unindexed.
+nums = {1, 2, 3, 3}
+print(nums)  # {1, 2, 3}
+
+--Dictionary – key-value pair
+Dictionaries are used to store data values in key:value pairs.
+A dictionary is a collection which is ordered, changeable and do not allow duplicates.
+student = {
+    "name": "Aditi",
+    "age": 21,
+    "course": "Python"
+}
+print(student["name"])
+
+
+MODULES & PACKAGES
+
+1.What is a Module?
+
+A module = a Python file (.py) that contains functions/variables.
+
+Example: create a file:
+
+ math_functions.py
+
+def add(a, b):
+    return a + b
+
+
+Using the module:
+
+import math_functions
+print(math_functions.add(5, 3))
+
+
+2.Importing Modules
+Import everything:
+import math
+
+Import specific parts:
+from math import sqrt
+print(sqrt(25))
+
+
+3.Built-in Modules
+math
+import math
+print(math.pi)
+print(math.sqrt(16))
+
+random
+import random
+print(random.randint(1, 10))
+
+os
+import os
+print(os.getcwd())  # current working directory
+
+sys
+import sys
+print(sys.version)
+
+
+4. What is a Package?
+
+A package = a folder that contains multiple modules
+AND a file called __init__.py
+
+Example:
+
+my_package/
+    __init__.py
+    calculator.py
+    strings.py
+
+calculator.py
+def add(a, b):
+    return a + b
+
+Using the package
+from my_package.calculator import add
+print(add(3, 7))
+
+
+
+5️. Installing external packages using pip
+
+Use terminal:
+
+pip install numpy
+pip install requests
+
+
+Using it:
+
+import requests
+
+response = requests.get("https://google.com")
+print(response.status_code)
