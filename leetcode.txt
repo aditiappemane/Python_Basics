@@ -1,0 +1,82 @@
+1.Two Sum
+class Solution(object):
+    def twoSum(self, nums, target):
+        n = len(nums)
+        
+        for i in range(n):
+            for j in range(i + 1, n):
+                if nums[i] + nums[j] == target:
+                    return [i, j]
+
+
+2. Palindrome Number
+class Solution(object):
+    def isPalindrome(self, x):
+        """
+        :type x: int
+        :rtype: bool
+        """
+        if x < 0:
+            return False  
+        else:
+            return str(x) == str(x)[::-1]
+
+
+# Create object of Solution
+sol = Solution()
+print(sol.isPalindrome(121))  # True
+print(sol.isPalindrome(-121)) # False
+print(sol.isPalindrome(10))   # False
+
+3.Valid Parentheses
+class Solution(object):
+    def isValid(self, s):
+        """
+        :type s: str
+        :rtype: bool
+        """
+        stack = []
+        exp = {')': '(', ']': '[', '}': '{'}
+        
+        for i in s:
+            if i in '({[':
+                stack.append(i)
+            else:
+                if len(stack) == 0 or exp[i] != stack.pop():
+                    return False
+        
+        return len(stack) == 0
+
+4.Remove Duplicates from Sorted Array
+
+        class Solution(object):
+    def removeDuplicates(self, nums):
+        if not nums:
+            return 0
+        
+        k = 1  # pointer for the position of next unique element
+        
+        for i in range(1, len(nums)):
+            if nums[i] != nums[i - 1]:   # found a new unique number
+                nums[k] = nums[i]        # place it at index k
+                k += 1
+        
+        return k
+
+
+ 5. Find the Index of the First Occurrence in a String
+ class Solution(object):
+    def strStr(self, haystack, needle):
+        if needle == "":
+            return 0
+        
+        n, m = len(haystack), len(needle)
+
+        for i in range(n - m + 1):      # slide window
+            if haystack[i:i+m] == needle:
+                return i
+        
+        return -1
+        
+        
+
