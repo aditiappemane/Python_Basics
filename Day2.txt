@@ -1,0 +1,293 @@
+1. List & Dictionary Comprehensions
+
+--List Comprehension
+
+A shorter way to create lists.
+List comprehension offers a shorter syntax when you want to create a new list based on the values of an existing list.
+Normal way:
+squares = []
+for i in range(5):
+    squares.append(i*i)
+
+List comprehension:
+squares = [i*i for i in range(5)]
+print(squares)
+------------------------------------------
+Normal way:
+fruits = ["apple", "banana", "cherry", "kiwi", "mango"]
+newlist = []
+for x in fruits:
+  if "a" in x:
+    newlist.append(x)
+print(newlist)
+
+List comprehension:
+fruits = ["apple", "banana", "cherry", "kiwi", "mango"]
+newlist=[x for c in fruits if "a" in x]
+print(newlist)
+
+
+Condition
+The condition is like a filter that only accepts the items that evaluate to True.
+
+The Syntax
+newlist = [expression for item in iterable if condition == True]
+newlist = [x for x in fruits if x != "apple"]
+
+Iterable
+The iterable can be any iterable object, like a list, tuple, set etc.
+newlist = [x for x in range(10)]
+
+Expression
+The expression is the current item in the iteration, but it is also the outcome, which you can manipulate before it ends up like a list item in the new list:
+
+Example
+Set the values in the new list to upper case:
+
+newlist = [x.upper() for x in fruits]
+
+
+--Dictionary Comprehension
+
+Creates dictionaries quickly.
+
+Example: number → square
+squares = {i: i*i for i in range(5)}
+
+Example: filtering a dict
+data = {"a": 10, "b": 5, "c": 20}
+filtered = {k: v for k, v in data.items() if v > 10}
+
+Ordered or Unordered?
+When we say that dictionaries are ordered, it means that the items have a defined order, and that order will not change.
+
+Unordered means that the items do not have a defined order, you cannot refer to an item by using an index.
+Dictionaries are changeable, meaning that we can change, add or remove items after the dictionary has been created.
+
+
+2. lambda, map, filter, reduce
+
+--lambda 
+small anonymous function
+A lambda function can take any number of arguments, but can only have one expression.
+Syntax:
+lambda arguments : expression
+
+square = lambda x: x*x
+print(square(5))  # 25
+
+--map
+The map() function executes a specified function for each item in an iterable. The item is sent to the function as a parameter.
+Syntax
+map(function, iterables)
+
+function--Required. The function to execute for each item
+iterable--Required. A sequence, collection or an iterator object. You can send as many iterables as you like, just make sure the function has one parameter for each iterable.
+
+def myfunc(a, b):
+  return a + b
+
+x = map(myfunc, ('apple', 'banana', 'cherry'), ('orange', 'lemon', 'pineapple'))
+
+--filter
+The filter() function returns an iterator where the items are filtered through a function to test if the item is accepted or not.
+Syntax
+filter(function, iterable)
+
+function--A Function to be run for each item in the iterable
+iterable--The iterable to be filtered
+
+ges = [5, 12, 17, 18, 24, 32]
+
+def myFunc(x):
+  if x < 18:
+    return False
+  else:
+    return True
+
+adults = filter(myFunc, ages)
+
+for x in adults:
+  print(x)
+
+-------------------------------------------
+
+nums = [1, 2, 3, 4, 5]
+evens = list(filter(lambda x: x % 2 == 0, nums))
+print(evens)  # [2, 4]
+
+--reduce
+
+Must import from functools
+
+from functools import reduce
+
+nums = [1, 2, 3, 4]
+total = reduce(lambda x, y: x + y, nums)
+print(total)  # 10
+
+
+3. zip, enumerate, sorted, reversed
+
+--zip
+
+The zip() function returns a zip object, which is an iterator of tuples where the first item in each passed iterator is paired together, and then the second item in each passed iterator are paired together etc.
+If the passed iterables have different lengths, the iterable with the least items decides the length of the new iterator.
+
+Syntax
+zip(iterator1, iterator2, iterator3 ...)
+
+a = ("John", "Charles", "Mike")
+b = ("Jenny", "Christy", "Monica", "Vicky")
+
+x = zip(a, b)
+
+--enumerate()
+The enumerate() function takes a collection (e.g. a tuple) and returns it as an enumerate object.
+The enumerate() function adds a counter as the key of the enumerate object.
+
+Syntax
+enumerate(iterable, start)
+
+x = ('apple', 'banana', 'cherry')
+y = enumerate(x)
+
+--sorted()
+The sorted() function returns a sorted list of the specified iterable object.
+You can specify ascending or descending order. Strings are sorted alphabetically, and numbers are sorted numerically.
+
+
+a = ("b", "g", "a", "d", "f", "c", "h", "e")
+x = sorted(a)
+print(x)
+
+--reversed()
+The reversed() function returns a reversed iterator object.
+alph = ["a", "b", "c", "d"]
+ralph = reversed(alph)
+for x in ralph:
+  print(x)
+
+4.Intro to itertools
+
+from itertools import chain, permutations, combinations
+chain → join multiple iterables
+from itertools import chain
+
+result = list(chain([1,2], [3,4], [5]))
+print(result)  # [1,2,3,4,5]
+
+--permutations (order matters)
+from itertools import permutations
+
+print(list(permutations([1,2,3], 2)))
+# [(1,2), (1,3), (2,1), (2,3), (3,1), (3,2)]
+
+--combinations (order does not matter)
+from itertools import combinations
+
+print(list(combinations([1,2,3], 2)))
+# [(1,2), (1,3), (2,3)]
+
+5. File Handling
+
+
+
+File handling is an important part of any web application.
+
+Python has several functions for creating, reading, updating, and deleting files.
+
+File Handling
+The key function for working with files in Python is the open() function.
+
+The open() function takes two parameters; filename, and mode.
+There are four different methods (modes) for opening a file:
+
+"r" - Read - Default value. Opens a file for reading, error if the file does not exist
+"a" - Append - Opens a file for appending, creates the file if it does not exist
+"w" - Write - Opens a file for writing, creates the file if it does not exist
+"x" - Create - Creates the specified file, returns an error if the file exists
+"t" - Text - Default value. Text mode
+"b" - Binary - Binary mode (e.g. images)
+
+Syntax
+To open a file for reading it is enough to specify the name of the file:
+
+f = open("demofile.txt")
+The code above is the same as:
+
+f = open("demofile.txt", "rt")
+Because "r" for read, and "t" for text are the default values, you do not need to specify them.
+
+Reading a file
+f = open("data.txt", "r")
+content = f.read()
+print(content)
+f.close()
+
+
+ Writing to a file
+f = open("data.txt", "w")
+f.write("Hello Aditi")
+f.close()
+
+ Appending to a file
+f = open("data.txt", "a")
+f.write("\nNew Line")
+f.close()
+
+ 6. Using with (Context Manager)
+
+ Handles open & close automatically
+ Prevents memory leaks
+
+with open("data.txt", "r") as f:
+    content = f.read()
+
+6. Using with (Context Manager)
+Handles open & close automatically
+Prevents memory leaks
+
+with open("data.txt", "r") as f:
+    content = f.read()
+
+7. CSV File Handling
+CSV = comma-separated values
+Use the csv module.
+
+--Writing CSV
+import csv
+
+with open("students.csv", "w", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(["Name", "Marks"])
+    writer.writerow(["Aditi", 95])
+
+-- Reading CSV
+import csv
+
+with open("students.csv", "r") as f:
+    reader = csv.reader(f)
+    for row in reader:
+        print(row)
+
+
+8. JSON Handling
+
+JSON = JavaScript Object Notation
+Used for APIs, configs, data storage.
+
+--Writing JSON
+import json
+
+data = {"name": "Aditi", "age": 21}
+
+with open("data.json", "w") as f:
+    json.dump(data, f, indent=4)
+
+--Reading JSON
+import json
+
+with open("data.json", "r") as f:
+    data = json.load(f)
+    print(data)

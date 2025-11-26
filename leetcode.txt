@@ -1,0 +1,97 @@
+1.Merge Strings Alternately
+
+class Solution(object):
+    def mergeAlternately(self, word1, word2):
+        """
+        :type word1: str
+        :type word2: str
+        :rtype: str
+        """
+        result=[]
+        i=0
+
+        while i < len(word1) or i < len(word2):
+            
+            if i< len(word1):
+                result.append(word1[i])      
+            if i < len(word2):
+                result.append(word2[i])
+            i+=1
+        return "" .join(result)
+
+2.Greatest Common Divisor of Strings
+
+class Solution(object):
+    def gcdOfStrings(self, str1, str2):
+        if str1 + str2 != str2 + str1:
+            return ""
+        if len(str1) == len(str2):
+            return str1
+        if len(str1) > len(str2):
+            return self.gcdOfStrings(str1[len(str2):], str2)
+        return self.gcdOfStrings(str1, str2[len(str1):])
+
+3.Can Place Flowers
+
+class Solution(object):
+    def canPlaceFlowers(self, flowerbed, n):
+        """
+        :type flowerbed: List[int]
+        :type n: int
+        :rtype: bool
+        """
+        count = 0
+        for i in range(len(flowerbed)):
+            if flowerbed[i] == 0:
+                empty_left_plot = (i == 0) or (flowerbed[i - 1] == 0)
+                empty_right_lot = (i == len(flowerbed) - 1) or (flowerbed[i + 1] == 0)
+                
+                if empty_left_plot and empty_right_lot:
+                    flowerbed[i] = 1
+                    count += 1
+                    
+        return count >= n
+
+4. Reverse Vowels of a String
+
+class Solution(object):
+    def reverseVowels(self, s):
+        """
+        :type s: str
+        :rtype: str
+        """
+        vowels = set("aeiouAEIOU")
+        s = list(s)  # Convert string to list because strings are immutable
+        left, right = 0, len(s) - 1
+
+        while left < right:
+            if s[left] not in vowels:
+                left += 1
+                continue
+            if s[right] not in vowels:
+                right -= 1
+                continue
+
+            # Swap vowels
+            s[left], s[right] = s[right], s[left]
+            left += 1
+            right -= 1
+
+        return "".join(s)
+
+5. Kids With the Greatest Number of Candies
+
+class Solution(object):
+    def kidsWithCandies(self, candies, extraCandies):
+        """
+        :type candies: List[int]
+        :type extraCandies: int
+        :rtype: List[bool]
+        """
+        maxCandies=max(candies)
+
+        result=[]
+        for i in range(len(candies)):
+            result.append(candies[i] + extraCandies>=maxCandies)
+        return result
+
