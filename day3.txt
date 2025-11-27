@@ -1,0 +1,304 @@
+1. OOP in Python (Deep Dive)
+
+What is OOP?
+OOP stands for Object-Oriented Programming.
+Python is an object-oriented language, allowing you to structure your code using classes and objects for better organization and reusability.
+
+Classes and objects are the two core concepts in object-oriented programming.
+A class defines what an object should look like, and an object is created based on that class. For example:
+
+Class	Objects
+Fruit	Apple, Banana, Mango
+Car	    Volvo, Audi, Toyota
+
+When you create an object from a class, it inherits all the variables and functions defined inside that class.
+A class = blueprint
+An object = actual thing created from blueprint
+
+--Class
+A Class is like an object constructor, or a "blueprint" for creating objects.
+Create a Class
+To create a class, use the keyword class:
+
+Create a class named MyClass, with a property named x:
+
+class MyClass:
+  x = 5
+
+--Object
+Create Object
+Now we can use the class named MyClass to create objects:
+
+Example
+Create an object named p1, and print the value of x:
+
+p1 = MyClass()
+print(p1.x)
+
+2.__init__()
+
+The __init__() Method
+All classes have a built-in method called __init__(), which is always executed when the class is being initiated.
+The __init__() method is used to assign values to object properties, or to perform operations that are necessary when the object is being created
+
+Create a class named Person, use the __init__() method to assign values for name and age:
+
+class Person:
+  def __init__(self, name, age):
+    self.name = name
+    self.age = age
+
+p1 = Person("Emil", 36)
+
+print(p1.name)
+print(p1.age)
+
+Without the __init__() method, you would need to set properties manually for each object:
+
+Inheritance (single, multilevel, multiple)
+
+Inheritance allows us to define a class that inherits all the methods and properties from another class.
+Parent class is the class being inherited from, also called base class.
+Child class is the class that inherits from another class, also called derived class.
+
+--Single:
+class Animal:
+    def speak(self):
+        print("Animal speaks")
+
+class Dog(Animal):
+    pass
+
+--Multilevel:
+class A:
+    pass
+
+class B(A):
+    pass
+
+class C(B):
+    pass
+
+--Multiple:
+class A: pass
+class B: pass
+
+class C(A, B):
+    pass
+
+--Method Overriding
+
+Child overrides parent’s method.
+
+class Animal:
+    def sound(self):
+        print("Some sound")
+
+class Dog(Animal):
+    def sound(self):
+        print("Bark")
+
+--super() 
+Python also has a super() function that will make the child class inherit all the methods and properties from its parent:
+
+Example
+class Student(Person):
+  def __init__(self, fname, lname):
+    super().__init__(fname, lname)
+By using the super() function, you do not have to use the name of the parent element, it will automatically inherit the methods and properties from its parent.
+
+--Polymorphism
+The word "polymorphism" means "many forms", and in programming it refers to methods/functions/operators with the same name that can be executed on many objects or classes.
+
+class Cat:
+    def sound(self): print("Meow")
+
+class Dog:
+    def sound(self): print("Bark")
+
+for animal in (Cat(), Dog()):
+    animal.sound()   # different outputs
+
+--Encapsulation
+Encapsulation is about protecting data inside a class.
+It means keeping data (properties) and methods together in a class, while controlling how the data can be accessed from outside the class.
+This prevents accidental changes to your data and hides the internal details of how your class works.
+Private Properties
+In Python, you can make properties private by using a double underscore __ prefix:
+Private properties cannot be accessed directly from outside the class.
+
+Create a private class property named __age:
+
+class Person:
+  def __init__(self, name, age):
+    self.name = name
+    self.__age = age # Private property
+
+p1 = Person("Emil", 25)
+print(p1.name)
+print(p1.__age) # This will cause an error
+
+Why Use Encapsulation?
+Data Protection: Prevents accidental modification of data
+Validation: You can validate data before setting it
+Flexibility: Internal implementation can change without affecting external code
+Control: You have full control over how data is accessed and modified
+
+--Magic / Dunder Methods
+
+| Magic Method  | Used For              |
+| ------------- | --------------------- |
+| `__str__`     | string representation |
+| `__len__`     | len(object)           |
+| `__getitem__` | indexing              |
+| `__add__`     | operator overloading  |
+
+
+2. Error Handling & Exceptions
+
+try / except / else / finally
+try:
+    x = 1 / 0
+except ZeroDivisionError:
+    print("You cannot divide by zero")
+else:
+    print("Runs if no error")
+finally:
+    print("Always runs")
+
+--Raising custom exception
+raise ValueError("Invalid input")
+
+3. Modules & Packages
+
+--Importing modules
+
+import math
+from math import sqrt
+
+--Creating your own module
+
+math_utils.py:
+
+def add(a, b):
+    return a + b
+
+
+--Main file:
+
+import math_utils
+print(math_utils.add(5, 3))
+
+ __name__ == "__main__"
+if __name__ == "__main__":
+    print("This file is run directly")
+
+--Virtual Environment (VERY IMPORTANT)
+python -m venv venv
+venv\Scripts\activate  # Windows
+source venv/bin/activate # Mac/Linux
+
+--Installing 3rd-party packages
+pip install requests
+
+4. Iterators & Generators
+Iterable → list, tuple, string
+Iterator → object with __iter__ + __next__
+
+An iterator is an object that contains a countable number of values.
+An iterator is an object that can be iterated upon, meaning that you can traverse through all the values.
+Technically, in Python, an iterator is an object which implements the iterator protocol, which consist of the methods __iter__() and __next__().
+
+mytuple = ("apple", "banana", "cherry")
+myit = iter(mytuple)
+
+print(next(myit))
+print(next(myit))
+print(next(myit))
+
+-Custom Iterator
+class Counter:
+    def __init__(self, n):
+        self.n = n
+        self.i = 0
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.i < self.n:
+            self.i += 1
+            return self.i
+        raise StopIteration
+
+
+--Generator Function
+def countdown(n):
+    while n > 0:
+        yield n
+        n -= 1
+
+Generator Expression
+squares = (x*x for x in range(5))
+
+Why use generators?
+Memory efficient
+Good for large files
+Good for pipelines
+Lazy evaluation
+
+5. Decorators
+
+Decorators let you add extra behavior to a function, without changing the function's code.
+A decorator is a function that takes another function as input and returns a new function.
+def changecase(func):
+  def myinner():
+    return func().upper()
+  return myinner
+
+@changecase
+def myfunction():
+  return "Hello Sally"
+
+print(myfunction())
+
+Writing your own decorator
+def logger(func):
+    def wrapper(*args, **kwargs):
+        print("Function called:", func.__name__)
+        return func(*args, **kwargs)
+    return wrapper
+
+@logger
+def add(a, b):
+    return a + b
+
+
+---world use cases
+
+Logging
+Authentication
+Caching
+Time measurement
+Rate limiting
+
+6. Working with Dates & Time
+
+--datetime module
+from datetime import datetime
+
+now = datetime.now()
+print(now)
+
+--Timestamps
+now.timestamp()
+
+--Timedelta
+from datetime import timedelta
+next_week = now + timedelta(days=7)
+
+--Format dates → strftime
+now.strftime("%d-%m-%Y")
+
+--Parse string → date → strptime
+dt = datetime.strptime("2025-11-25", "%Y-%m-%d")
