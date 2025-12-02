@@ -1,0 +1,66 @@
+1.Move Zeroes
+class Solution:
+    def moveZeroes(self, nums: List[int]) -> None:
+        """
+        Do not return anything, modify nums in-place instead.
+        """
+        write = 0
+        for read in range(len(nums)):
+            if nums[read] != 0:
+                nums[write] = nums[read]
+                write += 1
+        
+        # fill the rest with zeros
+        for i in range(write, len(nums)):
+            nums[i] = 0
+
+2. Is Subsequence
+
+
+class Solution:
+    def isSubsequence(self, s: str, t: str) -> bool:
+        i = j = 0
+        n, m = len(s), len(t)
+
+        while i < n and j < m:
+            if s[i] == t[j]:
+                i += 1
+            j += 1
+        
+        return i == n
+
+3.Container With Most Water
+
+class Solution:
+    def maxArea(self, height: List[int]) -> int:
+        left, right = 0, len(height) - 1
+        best = 0
+
+        while left < right:
+            h = min(height[left], height[right])
+            width = right - left
+            best = max(best, h * width)
+
+            # Move inward from the shorter line
+            if height[left] < height[right]:
+                left += 1
+            else:
+                right -= 1
+
+        return best
+
+4.Max Number of K-Sum Pairs
+class Solution:
+    def maxOperations(self, nums: List[int], k: int) -> int:
+        need = {}
+        ops = 0
+
+        for num in nums:
+            comp = k - num
+            if need.get(comp, 0) > 0:
+                ops += 1
+                need[comp] -= 1
+            else:
+                need[num] = need.get(num, 0) + 1
+        
+        return ops
