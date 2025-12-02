@@ -1,0 +1,81 @@
+1. Maximum Average Subarray I
+
+
+class Solution:
+    def findMaxAverage(self, nums: List[int], k: int) -> float:
+        window_sum = sum(nums[:k])
+        best = window_sum
+
+        for i in range(k, len(nums)):
+            window_sum += nums[i] - nums[i - k]
+            best = max(best, window_sum)
+
+        return best / k
+
+
+
+
+ 2. Maximum Number of Vowels in a Substring of Given Length
+class Solution:
+    def maxVowels(self, s: str, k: int) -> int:
+        vowels = {'a', 'e', 'i', 'o', 'u'}
+        
+        count = sum(1 for c in s[:k] if c in vowels)
+        best = count
+
+        for i in range(k, len(s)):
+            if s[i] in vowels: 
+                count += 1
+            if s[i - k] in vowels:
+                count -= 1
+            best = max(best, count)
+
+        return best
+
+
+
+3.Max Consecutive Ones III
+
+
+class Solution:
+    def longestOnes(self, nums: List[int], k: int) -> int:
+        left = 0
+        zeroes = 0
+        best = 0
+
+        for right in range(len(nums)):
+            if nums[right] == 0:
+                zeroes += 1
+
+            while zeroes > k:
+                if nums[left] == 0:
+                    zeroes -= 1
+                left += 1
+
+            best = max(best, right - left + 1)
+
+        return best
+
+
+
+4. Longest Subarray of 1s After Deleting One Element
+
+
+class Solution:
+    def longestSubarray(self, nums: List[int]) -> int:
+        left = 0
+        zeroes = 0
+        best = 0
+
+        for right in range(len(nums)):
+            if nums[right] == 0:
+                zeroes += 1
+
+            while zeroes > 1:
+                if nums[left] == 0:
+                    zeroes -= 1
+                left += 1
+
+            best = max(best, right - left + 1)
+
+        return best - 1 
